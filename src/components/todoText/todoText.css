@@ -1,0 +1,28 @@
+.input-container{
+    display:flex;
+    flex-direction:row-reverse;
+}
+
+.input-container input{
+    padding:8px;
+    width:50vw;
+    border-radius:7px;
+    background-color:rgb(0, 41, 47);
+    font-weight:bolder;
+    color:#fff;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size:large;
+}
+
+.input-container button{
+    padding:6px;
+    border-radius:7px;
+    margin-left:15px;
+    background-color:crimson;
+    cursor:pointer;
+    font-weight:bolder;
+    color:#fff;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size:large;
+}
+

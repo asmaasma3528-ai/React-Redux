@@ -1,0 +1,33 @@
+import { Link } from "react-router-dom";
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { addNotes } from "../../redux/actions/notesActions";
+
+export default function TodoNotes(){
+
+  const dispatch = useDispatch();
+
+  const [ notesText, setNotesText ] = useState();
+
+  function handleSubmit(e){
+    e.preventDefault();
+    dispatch(addNotes(notesText));
+    setNotesText("")
+  }
+
+  return(
+    <div>
+        <form onSubmit = {handleSubmit}>
+            <textarea 
+             type = "text"
+             placeholder = "Text the todo here..."
+             value = {notesText}
+             onChange = {(e) => setNotesText(e.target.value)}
+            />
+
+            <button type = "submit">Add Notes</button>
+        </form>
+    </div>
+  )
+
+}

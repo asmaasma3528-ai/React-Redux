@@ -1,0 +1,36 @@
+.list-container{
+    background-color:#caf3e5;
+    margin-top:2rem;
+    padding : 6px;
+}
+
+.list-container li{
+    list-style-type: none;
+    margin-top:13px;
+}
+
+.pendingTodo{
+    border:1px solid yellow;
+    background-color:orangered;
+    margin:20px;
+    padding:7px;
+    border-radius:8px;
+    font-weight:700;
+}
+
+.completedTodo{
+    border:1px solid yellow;
+    background-color:rgb(148, 236, 15);
+    margin:20px;
+    padding:7px;
+    border-radius:8px;
+    font-weight:700;
+}
+.toggle-btn{
+    border:1px solid yellow;
+    background-color:rgb(15, 199, 236);
+    padding:6px;
+    border-radius:8px;
+    font-weight:700;
+    cursor:pointer;
+}
