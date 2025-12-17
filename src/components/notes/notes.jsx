@@ -1,18 +1,20 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addNotes } from "../../redux/actions/notesActions";
+// import { addNotes } from "../../redux/actions/notesActions";
+
+import { actions } from "../../redux/reducers/notesReducer.jsx";
 
 export default function TodoNotes(){
 
   const dispatch = useDispatch();
 
-  const [ notesText, setNotesText ] = useState();
+  const [ notesText, setNotesText ] = useState("");
 
   function handleSubmit(e){
     e.preventDefault();
-    dispatch(addNotes(notesText));
-    setNotesText("")
+    dispatch(actions.add(notesText));
+    setNotesText("");
   }
 
   return(

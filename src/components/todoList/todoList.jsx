@@ -2,11 +2,13 @@
 import { useSelector, useDispatch } from "react-redux";
 
 import "../todoList/todoList.css";
-import { toggleTodo } from "../../redux/actions/todoActions";
+// import { toggleTodo } from "../../redux/actions/todoActions";
+import { actions } from "../../redux/reducers/todoReducer.jsx";
+import { todoState } from "../../redux/reducers/todoReducer.jsx";
 
-export default function TodoList(){
+ export default function TodoList(){
   
-    const todos = useSelector((state) => state.todoReducer.todos);
+    const todos = useSelector(todoState);
     const dispatch = useDispatch();
 
    return (
@@ -19,7 +21,7 @@ export default function TodoList(){
               <span style = {{color:"navy", fontSize:"20px", fontFamily:"fantasy"}}>{todo.text}</span>
               <span className = {todo.completed ? "completedTodo" : "pendingTodo"}>{todo.completed ? "Completed" : "Pending"}</span>
 
-              <button className = "toggle-btn" onClick = {() => dispatch(toggleTodo(index))}>Toggle</button> 
+              <button className = "toggle-btn" onClick = {() => dispatch(actions.toggle(index))}>Toggle</button> 
 
             </li>
             )

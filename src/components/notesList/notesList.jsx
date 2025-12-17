@@ -1,10 +1,14 @@
 import { useSelector, useDispatch } from "react-redux";
-import { deleteNotes } from "../../redux/actions/notesActions";
+//import { deleteNotes } from "../../redux/actions/notesActions";
+
+import { actions } from "../../redux/reducers/notesReducer.jsx";
+
+import { noteState } from "../../redux/reducers/notesReducer.jsx";
 
 export default function NotesList(){
 
    const dispatch = useDispatch();
-   const notes = useSelector((state) => state.notesReducer.notes);
+   const notes = useSelector(noteState);
 
     return (
         <div>
@@ -12,7 +16,7 @@ export default function NotesList(){
             {notes.map((todo, index) => {return <li key = {index}>
                 <p>{todo.createdAt && todo.createdAt.toLocaleDateString()}</p>
                 <p>{todo.text}</p>
-                <button onClick = {() => dispatch(deleteNotes(index))}>Delete</button>
+                <button onClick = {() => dispatch(actions.delete(index))}>Delete</button>
                 </li>
 })}
           </ul>
