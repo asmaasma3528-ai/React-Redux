@@ -1,0 +1,24 @@
+.text-container{
+    text-align:center;
+}
+
+.text-container textarea{
+    width:30rem;
+    margin-top:2rem;
+    background-color:rgb(2, 84, 57);
+    border-radius:10px;
+    color:#fff;
+    font-weight:400;
+    font-size:1.2rem;
+    padding:0.6rem;
+}
+
+.text-container button{
+    padding:8px;
+    border-radius:7px;
+    margin-left:15px;
+    background-color:rgb(20, 207, 220);
+    cursor:pointer;
+    font-weight:bolder;
+    font-size:large;
+}

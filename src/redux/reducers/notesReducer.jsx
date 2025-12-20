@@ -1,5 +1,3 @@
-//import { ADD_NOTES, DELETE_NOTES } from "../actions/notesActions";
-
 import { createSlice } from "@reduxjs/toolkit";
 
 const defaultState = {
@@ -15,48 +13,24 @@ const defaultState = {
   ],
 };
 
-const createNotesSlice = createSlice({
-     name:"todo notes",
-     initialState:defaultState,
-     reducers:{
-        add:(state, action) =>{
-           state.notes.push({
-             text:action.payload,
-             createdAt:new Date()   
-           })
-        },
+const notesSlice = createSlice({
+  name: "notes",
+  initialState: defaultState,
+  reducers: {
+    add: (state, action) => {
+      state.notes.push({
+        text: action.payload,
+        createdAt: new Date(),
+      });
+    },
+    remove: (state, action) => {
+      state.notes.splice(action.payload, 1);
+    },
+  },
+});
 
-        delete:(state, action) => {
-         state.notes.Slice(action.payload, 1);
-        }
-     }   
-})
+export const notesReducer = notesSlice.reducer;
+export const actions = notesSlice.actions;
 
-export const notesReducer = createNotesSlice.reducer;
-export const actions = createNotesSlice.actions;
-
+// selector
 export const noteState = (state) => state.notesReducer.notes;
-// export function notesReducer(state = defaultState, action) {
-//   switch (action.type) {
-//     case ADD_NOTES:
-//       return {
-//         ...state,
-//         notes: [
-//           ...state.notes,
-//           {
-//             text: action.text,
-//             createdAt: new Date(),
-//           },
-//         ],
-//       };
-//     case DELETE_NOTES:
-//       state.notes.splice(action.index, 1);
-//       return {
-//         ...state,
-//         notes: [...state.notes],
-//       };
-
-//     default:
-//       return state;
-//   }
-// }

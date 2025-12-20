@@ -21,7 +21,10 @@ import { todoState } from "../../redux/reducers/todoReducer.jsx";
               <span style = {{color:"navy", fontSize:"20px", fontFamily:"fantasy"}}>{todo.text}</span>
               <span className = {todo.completed ? "completedTodo" : "pendingTodo"}>{todo.completed ? "Completed" : "Pending"}</span>
 
-              <button className = "toggle-btn" onClick = {() => dispatch(actions.toggle(index))}>Toggle</button> 
+              <button className = "toggle-btn" onClick =
+              {
+                () => dispatch(
+                    actions.toggle(index))}>Toggle</button> 
 
             </li>
             )

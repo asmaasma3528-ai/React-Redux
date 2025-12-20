@@ -4,19 +4,21 @@ import { useSelector, useDispatch } from "react-redux";
 import { actions } from "../../redux/reducers/notesReducer.jsx";
 
 import { noteState } from "../../redux/reducers/notesReducer.jsx";
+import "./notesList.css";
 
 export default function NotesList(){
-
+   console.log("FULL STORE :", useSelector((state) => state));
    const dispatch = useDispatch();
    const notes = useSelector(noteState);
 
     return (
-        <div>
+        <div id="list-container">
           <ul>
             {notes.map((todo, index) => {return <li key = {index}>
-                <p>{todo.createdAt && todo.createdAt.toLocaleDateString()}</p>
+                <p>{todo.createdAt && new Date(todo.createdAt).toLocaleDateString()}</p>
                 <p>{todo.text}</p>
-                <button onClick = {() => dispatch(actions.delete(index))}>Delete</button>
+                <button onClick = {() => dispatch(actions.remove(index))}>Delete</button>
+                <hr />
                 </li>
 })}
           </ul>

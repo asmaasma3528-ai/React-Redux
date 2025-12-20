@@ -5,6 +5,9 @@ import { useDispatch } from "react-redux";
 
 import { actions } from "../../redux/reducers/notesReducer.jsx";
 
+import NotesList from "../notesList/notesList.jsx";
+import "./notes.css";
+
 export default function TodoNotes(){
 
   const dispatch = useDispatch();
@@ -19,7 +22,7 @@ export default function TodoNotes(){
 
   return(
     <div>
-        <form onSubmit = {handleSubmit}>
+        <form onSubmit = {handleSubmit} className = "text-container">
             <textarea 
              type = "text"
              placeholder = "Text the todo here..."
@@ -29,6 +32,7 @@ export default function TodoNotes(){
 
             <button type = "submit">Add Notes</button>
         </form>
+        <NotesList />
     </div>
   )
 

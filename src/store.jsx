@@ -4,6 +4,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { todoReducer } from "./redux/reducers/todoReducer";
 import { notesReducer } from "./redux/reducers/notesReducer";
 import { notificationReducer } from "../src/redux/reducers/notificationReducer";
+import { loggerMiddleware } from "../src/middlewares/loggerMiddleware";
 // const output = combineReducers({
 //    todoReducer,
 //    notesReducer
@@ -16,5 +17,8 @@ export const storage = configureStore({
       todoReducer,
       notesReducer,
       notificationReducer
+    },
+    middleware:(getDefaultMiddleware) => {
+      return getDefaultMiddleware().concat(loggerMiddleware);
     }
 })

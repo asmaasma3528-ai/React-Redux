@@ -1,0 +1,22 @@
+#list-container{
+    background-color:rgb(10, 140, 152);
+    margin:2rem;
+    border-radius:10px;
+    text-align:left;
+    padding:1.4rem;
+}
+
+#list-container li{
+    font-size:larger;
+    color:#f2ecec;
+}
+
+#list-container button{
+     padding:6px;
+    border-radius:7px;
+    margin-left:15px;
+    background-color:rgb(220, 20, 23);
+    cursor:pointer;
+    font-weight:bolder;
+    font-size:large;
+}
