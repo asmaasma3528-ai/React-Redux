@@ -6,10 +6,20 @@ import "../todoList/todoList.css";
 import { actions } from "../../redux/reducers/todoReducer.jsx";
 import { todoState } from "../../redux/reducers/todoReducer.jsx";
 
+import { useEffect } from "react";
+
  export default function TodoList(){
   
     const todos = useSelector(todoState);
     const dispatch = useDispatch();
+
+    useEffect(() => {
+    //  fetch("http://localhost:4100/api/todos")
+    //     .then(res => res.json())
+    //     .then(parsedJson => {
+    //         console.log(parsedJson);
+    //     })
+    }, []);
 
    return (
     <div className = "list-container">
