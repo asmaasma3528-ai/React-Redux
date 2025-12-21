@@ -7,6 +7,7 @@ import { actions } from "../../redux/reducers/todoReducer.jsx";
 import { todoState } from "../../redux/reducers/todoReducer.jsx";
 
 import { useEffect } from "react";
+import axios from "axios";
 
  export default function TodoList(){
   
@@ -19,6 +20,14 @@ import { useEffect } from "react";
     //     .then(parsedJson => {
     //         console.log(parsedJson);
     //     })
+
+         axios("http://localhost:4100/api/todos")
+              .then(res => {
+                {
+                    console.log(res.data);
+                    dispatch(actions.addInitialState(res.data));
+                }
+              })
     }, []);
 
    return (

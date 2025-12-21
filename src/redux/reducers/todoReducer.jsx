@@ -3,26 +3,19 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const defaultState = {
-    todos:[
-        {
-            "text":"Getting at 6 in the morning",
-            "completed":true
-        },
-        {
-            "text":"Taking Snoofy to walk",
-            "completed":false
-        },
-        {
-            "text":"Making a quick revision",
-            "completed":false
-        }
-    ]
+    todos:[]
 }
 
 const createTodoSlice = createSlice({
     name:"todos",
     initialState:defaultState,
-    reducers:{
+    reducers:
+         {
+            //getting the todos from api
+        addInitialState:(state, action) => {
+            state.todos = [...action.payload];
+        },
+
         add:(state, action) => {
        state.todos.push({
         text:action.payload,
