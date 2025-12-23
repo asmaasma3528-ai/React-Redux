@@ -20,7 +20,7 @@ const notesSlice = createSlice({
     add: (state, action) => {
       state.notes.push({
         text: action.payload,
-        createdAt: new Date(),
+        createdAt: new Date().toString(),
       });
     },
     remove: (state, action) => {

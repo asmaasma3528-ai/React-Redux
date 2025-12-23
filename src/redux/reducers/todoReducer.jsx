@@ -1,6 +1,28 @@
 //import { ADD_TODO, TOGGLE_TODO } from "../actions/todoActions";
+import axios from "axios";
 
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+
+export const getInitialStateAsync = createAsyncThunk("todos/getAPIcalls", (arg, thunkAPI) => {
+    axios("http://localhost:4100/api/todos")
+        .then((res) => {
+                console.log(res.data);
+               return thunkAPI.dispatch(actions.setInitialState(res.data));  
+        });
+})
+
+// export const getInitialStateAsync = createAsyncThunk(
+//   "todos/getAPIcalls",
+//   async (arg, thunkAPI) => {
+//     try {
+//       const res = await axios("http://localhost:4100/api/todos");
+//       console.log(res.data);
+//       thunkAPI.dispatch(actions.setInitialState(res.data));
+//     } catch (error) {
+//       console.error("Failed to fetch todos", error);
+//     }
+//   }
+// );
 
 const defaultState = {
     todos:[]
@@ -12,7 +34,8 @@ const createTodoSlice = createSlice({
     reducers:
          {
             //getting the todos from api
-        addInitialState:(state, action) => {
+         setInitialState:(state, action) => {
+            console.log(action);
             state.todos = [...action.payload];
         },
 
